@@ -25,3 +25,7 @@ USING (true)
 WITH CHECK (true);
 
 INSERT INTO categories (name) VALUES ('University'), ('Work'), ('Personal');
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.categories TO anon, authenticated;
+GRANT ALL ON TABLE public.tasks TO anon, authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
