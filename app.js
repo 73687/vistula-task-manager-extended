@@ -3,12 +3,15 @@ let SUPABASE_KEY = "";
 let categories = [];
 
 function getHeaders() {
-    return {
+    const headers = {
         apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
         "Content-Type": "application/json",
         Prefer: "return=representation"
     };
+    if (SUPABASE_KEY.startsWith("eyJ")) {
+        headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+    }
+    return headers;
 }
 
 async function init() {
