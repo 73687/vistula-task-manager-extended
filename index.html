@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager Extended</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div>
+            <h1>Task Manager Extended</h1>
+            <p class="subtitle">Student ID: 73687 | Supabase REST API</p>
+        </div>
+        <a href="statistics.html" class="btn btn-secondary">Statistics →</a>
+    </header>
+
+    <!-- Создание новой категории -->
+    <section class="card">
+        <h2>Add Category</h2>
+        <form id="category-form" class="inline-form">
+            <input type="text" id="category-name" placeholder="New category name (e.g., Study)" required />
+            <button type="submit" class="btn btn-primary">Add Category</button>
+        </form>
+        <div id="categories-list" class="badge-list"></div>
+    </section>
+
+    <!-- Создание новой задачи -->
+    <section class="card">
+        <h2>Add New Task</h2>
+        <form id="task-form" class="stack-form">
+            <input type="text" id="task-title" placeholder="Task title" required />
+            <input type="text" id="task-description" placeholder="Description (optional)" />
+            <select id="task-category" required>
+                <option value="">Select category...</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Create Task</button>
+        </form>
+    </section>
+
+    <!-- Фильтры -->
+    <section class="card">
+        <h2>Filter Tasks</h2>
+        <div class="filters">
+            <label>
+                Category:
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                </select>
+            </label>
+            <label>
+                Status:
+                <select id="filter-status">
+                    <option value="all">All Tasks</option>
+                    <option value="false">Incomplete</option>
+                    <option value="true">Completed</option>
+                </select>
+            </label>
+        </div>
+    </section>
+
+    <!-- Список задач -->
+    <section class="card">
+        <h2>Tasks</h2>
+        <div id="tasks-list" class="tasks-list"></div>
+    </section>
+</div>
+
+<!-- Модальное окно редактирования задачи -->
+<div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Edit Task</h2>
+        <form id="edit-form" class="stack-form">
+            <input type="hidden" id="edit-id" />
+            <input type="text" id="edit-title" required />
+            <input type="text" id="edit-description" />
+            <select id="edit-category" required></select>
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" id="cancel-edit" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
